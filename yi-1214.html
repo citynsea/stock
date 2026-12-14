@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>유일코퍼레이션 · 제조AI특화 판단판 (2027년도 접수분)</title>
+<style>
+:root{--ink:#1d1f1e;--ink-soft:#4a4d4b;--ink-faint:#8a8d8a;--paper:#f6f4ee;--band:#efeae1;--line:#d6d1c4;--accent:#7a2e2e;--accent-soft:#b98a8a;--ok:#2f5d46;}
+*{box-sizing:border-box;}
+body{margin:0;background:#e9e6dd;color:var(--ink);font-family:'IBM Plex Sans KR','Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo',sans-serif;font-size:14px;line-height:1.55;}
+.wrap{max-width:1280px;margin:0 auto;padding:22px 26px 30px;background:var(--paper);min-height:100vh;}
+.serif{font-family:'Noto Serif KR','Noto Serif CJK KR','AppleMyungjo',serif;}
+header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid var(--ink);padding-bottom:12px;}
+.eyebrow{font-size:11.5px;letter-spacing:.2em;color:var(--ink-soft);}
+h1{margin:4px 0 0;font-size:27px;font-weight:600;}
+h1 .k{color:var(--accent);}
+.dday{text-align:right;font-size:12.5px;color:var(--ink-soft);}
+.dday b{display:block;font-size:26px;color:var(--accent);font-family:'Noto Serif KR',serif;}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:18px;}
+@media(max-width:900px){.grid{grid-template-columns:1fr;}}
+h2{font-size:15px;margin:0 0 8px;display:flex;align-items:baseline;gap:8px;}
+h2 .n{font-family:'Noto Serif KR',serif;color:var(--accent);font-size:18px;}
+h2 small{font-weight:400;color:var(--ink-faint);font-size:11.5px;}
+.card{border-top:1.5px solid var(--ink);padding:10px 0 4px;margin-bottom:20px;}
+.q{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);}
+.q .t{flex:1;}
+.q .t small{display:block;color:var(--ink-faint);font-size:11.5px;}
+.seg{display:flex;border:1px solid var(--ink);flex-shrink:0;}
+.seg button{border:0;background:transparent;padding:7px 13px;font:inherit;font-size:13px;cursor:pointer;color:var(--ink);border-left:1px solid var(--line);}
+.seg button:first-child{border-left:0;}
+.seg button.on{background:var(--ink);color:#fff;}
+.seg button.on.bad{background:var(--accent);}
+.out{background:var(--band);padding:14px 16px;margin-bottom:20px;}
+.verdict{font-family:'Noto Serif KR',serif;font-size:22px;font-weight:600;}
+.verdict.wait{color:var(--ink-faint);}
+.verdict .k{color:var(--accent);}
+.why{font-size:12.5px;color:var(--ink-soft);margin-top:4px;}
+.money{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px;}
+.money div{background:var(--paper);padding:9px 10px;}
+.money label{display:block;font-size:11.5px;color:var(--ink-faint);}
+.money b{font-family:'Noto Serif KR',serif;font-size:21px;}
+.money b small{font-size:12px;font-weight:400;font-family:inherit;}
+.bar{display:flex;height:24px;margin-top:10px;font-size:11.5px;color:#fff;}
+.bar span{display:flex;align-items:center;padding:0 8px;white-space:nowrap;overflow:hidden;}
+.bar .g{background:var(--ink);} .bar .s{background:var(--accent-soft);color:var(--ink);}
+input[type=range]{width:100%;accent-color:var(--accent);margin-top:8px;}
+.sl{display:flex;justify-content:space-between;font-size:12px;color:var(--ink-soft);}
+.fine{font-size:11.5px;color:var(--ink-faint);margin-top:8px;line-height:1.6;}
+.warn{border-left:3px solid var(--accent);background:#fff;padding:8px 12px;margin-top:8px;font-size:13px;}
+.warn b{color:var(--accent);}
+.good{border-left:3px solid var(--ok);background:#fff;padding:8px 12px;margin-top:8px;font-size:13px;}
+.good b{color:var(--ok);}
+.none{color:var(--ink-faint);font-size:13px;padding:6px 0;}
+table{width:100%;border-collapse:collapse;font-size:13px;}
+th{font-size:11.5px;color:var(--ink-faint);text-align:left;font-weight:600;padding:5px 6px;border-bottom:1.5px solid var(--ink);}
+td{padding:6px;border-bottom:1px solid var(--line);vertical-align:middle;}
+td.p{font-family:'Noto Serif KR',serif;font-weight:600;font-size:16px;color:var(--accent);text-align:right;width:52px;}
+td input[type=number]{width:84px;padding:5px 6px;border:1px solid var(--ink-faint);background:#fff;font:inherit;text-align:right;}
+td input[type=checkbox]{width:17px;height:17px;accent-color:var(--accent);}
+.sum{display:flex;justify-content:space-between;align-items:baseline;padding:8px 6px 0;font-size:13px;}
+.sum b{font-family:'Noto Serif KR',serif;font-size:22px;}
+.tl td:first-child{white-space:nowrap;font-weight:700;width:92px;}
+.tl td:last-child{color:var(--ink-soft);width:150px;}
+.tl tr.end td{color:var(--accent);font-weight:700;}
+footer{border-top:1px solid var(--line);margin-top:8px;padding-top:10px;font-size:11px;color:var(--ink-faint);line-height:1.7;}
+.reset{border:1px solid var(--ink-faint);background:transparent;font:inherit;font-size:12px;padding:4px 10px;cursor:pointer;color:var(--ink-soft);}
+@media print{body{background:#fff}.reset{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <div class="eyebrow">밸류마크 경영컨설팅 · (주)유일코퍼레이션 × (주)보강시스템 킥오프</div>
+    <h1 class="serif">제조AI특화 스마트공장 <span class="k">판단판</span></h1>
+  </div>
+  <div class="dday">접수 마감 2027. 1. 6.(수) 17시<b id="dday">D-23</b><button class="reset" id="reset">처음으로</button></div>
+</header>
+
+<div class="grid">
+<!-- ============ 왼쪽: 질문 ============ -->
+<div>
+  <div class="card">
+    <h2><span class="n">1</span>데이터가 지금 있는가 <small>유형을 가르는 세 가지</small></h2>
+    <div class="q" data-k="d1"><div class="t">검출기 판정 결과·이미지가 저장된다<small>D3의 입력 「검사·측정·불량 코드」</small></div><div class="seg"><button data-v="y">예</button><button data-v="n">아니오</button></div></div>
+    <div class="q" data-k="d2"><div class="t">직기 운전 조건이 자동으로 기록된다<small>장력·속도 등 「공정 레시피·조건」</small></div><div class="seg"><button data-v="y">예</button><button data-v="n">아니오</button></div></div>
+    <div class="q" data-k="d3"><div class="t">원사 로트와 원단 롤이 연결된다<small>「자재 Lot 정보」</small></div><div class="seg"><button data-v="y">예</button><button data-v="n">아니오</button></div></div>
+    <div class="q" data-k="lv"><div class="t">구축 후 「중간1」 이상을 목표로 잡을 수 있다<small>AI공장 구축 유형의 필수 조건 · 보강시스템 의견</small></div><div class="seg"><button data-v="y">예</button><button data-v="n">아니오</button></div></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">2</span>걸림 조건 <small>하나라도 걸리면 신청 전에 정리</small></h2>
+    <div class="q" data-k="dup"><div class="t">지금 검출기를 들일 때 정부 지원을 받았다<small>같거나 비슷한 계획서로 지원받았으면 제외</small></div><div class="seg"><button data-v="y" data-bad="1">예</button><button data-v="n">아니오</button></div></div>
+    <div class="q" data-k="eq"><div class="t">유일이 보강시스템 주식을 30% 갖고 있다<small>도입기업이 30% 지분 보유한 공급기업은 참여 불가</small></div><div class="seg"><button data-v="y" data-bad="1">예</button><button data-v="n">아니오</button></div></div>
+    <div class="q" data-k="one"><div class="t">2027년 스마트공장 다른 사업도 신청한다<small>2027년은 사업 하나만 신청</small></div><div class="seg"><button data-v="y" data-bad="1">예</button><button data-v="n">아니오</button></div></div>
+    <div class="q" data-k="ai"><div class="t">불량 요인 분석 AI는 누가 만드는가<small>D3의 핵심 · MES 연계와는 별개</small></div><div class="seg"><button data-v="bk">보강</button><button data-v="pt">협력사</button><button data-v="un" data-bad="1">미정</button></div></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">3</span>도입기업 역량 20점 <small>서면평가 · 공고 20쪽 기준표</small></h2>
+    <table>
+      <thead><tr><th>항목</th><th>입력</th><th style="text-align:right">점수</th></tr></thead>
+      <tbody>
+        <tr><td>매출액 증가율 ('24→'25)</td><td><input type="number" id="f1" step="0.1" placeholder="%"> %</td><td class="p" id="p1">–</td></tr>
+        <tr><td>영업이익 증가율 ('24→'25)</td><td><input type="number" id="f2" step="0.1" placeholder="%"> %</td><td class="p" id="p2">–</td></tr>
+        <tr><td>부채비율 ('25)</td><td><input type="number" id="f3" step="1" placeholder="%"> %</td><td class="p" id="p3">–</td></tr>
+        <tr><td>직접수출 실적 ('22~'26)</td><td><label><input type="checkbox" id="f4"> 있음</label></td><td class="p" id="p4">1</td></tr>
+      </tbody>
+    </table>
+    <div class="sum"><span>도입기업 역량</span><span><b id="fsum">–</b> / 20점</span></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">4</span>가점 <small>기술성평가에 더함 · 합산 최대 5점 · 공고 23~24쪽</small></h2>
+    <table id="bonus"><tbody>
+      <tr><td><input type="checkbox" data-p="2"></td><td>글로벌 강소기업 1,000+ · 레전드50+ · 도약 선정</td><td class="p">2</td></tr>
+      <tr><td><input type="checkbox" data-p="2"></td><td>스마트공장 솔루션 가동률 100% 연속 6개월</td><td class="p">2</td></tr>
+      <tr><td><input type="checkbox" data-p="2"></td><td>최근 5년 스마트공장 유공 포상</td><td class="p">2</td></tr>
+      <tr><td><input type="checkbox" data-p="1" id="lvcert"></td><td>스마트공장 수준확인 (발급 2년 이내) — 서면평가도 면제</td><td class="p">1</td></tr>
+      <tr><td><input type="checkbox" data-p="3"></td><td>고용노동부 인공지능 관련 훈련 실시 ('24~'26)</td><td class="p">3</td></tr>
+      <tr><td><input type="checkbox" data-p="2"></td><td>공급기업 — 최근 3년 국가R&amp;D 성공, 과제와 연계</td><td class="p">2</td></tr>
+      <tr><td><input type="checkbox" data-p="2"></td><td>공급기업 — 제조AI 솔루션 공모전 선정 솔루션 도입 (2~3점)</td><td class="p">2~3</td></tr>
+      <tr><td><input type="checkbox" disabled></td><td style="color:var(--ink-faint)">공급기업 — 스마트제조기술 전문기업 (보강시스템 2026 지정 목록에 없음)</td><td class="p" style="color:var(--ink-faint)">3</td></tr>
+    </tbody></table>
+    <div class="sum"><span>가점 <span id="braw" style="color:var(--ink-faint)"></span></span><span><b id="bsum">0</b> / 5점</span></div>
+  </div>
+</div>
+
+<!-- ============ 오른쪽: 결과 ============ -->
+<div>
+  <div class="out">
+    <h2><span class="n">→</span>유형 판정</h2>
+    <div class="verdict wait" id="verdict">왼쪽 1번 네 가지를 눌러 주세요</div>
+    <div class="why" id="why"></div>
+  </div>
+
+  <div class="out">
+    <h2><span class="n">→</span>돈 <small>성주군 4권역 · 정부 70% 기준(주관기관 확인 전)</small></h2>
+    <div class="sl"><span>총사업비</span><span><b id="totv">285.7</b> 백만원</span></div>
+    <input type="range" id="tot" min="30" max="400" step="0.1" value="285.7">
+    <div class="money">
+      <div><label>정부지원금</label><b id="gov">200.0</b> <small>백만원</small></div>
+      <div><label>자부담</label><b id="self">85.7</b> <small>백만원</small></div>
+      <div><label>그중 현물 한도</label><b id="kind">17.1</b> <small>백만원</small></div>
+    </div>
+    <div class="bar"><span class="g" id="bg" style="width:70%">정부</span><span class="s" id="bs" style="width:30%">자부담</span></div>
+    <div class="fine" id="mfine"></div>
+  </div>
+
+  <div class="out">
+    <h2><span class="n">→</span>지금 걸리는 것</h2>
+    <div id="alerts"><div class="none">아직 선택된 항목이 없습니다.</div></div>
+  </div>
+
+  <div class="out">
+    <h2><span class="n">→</span>미리 알 수 있는 점수 <small>나머지는 평가위원 정성평가</small></h2>
+    <table>
+      <thead><tr><th>평가</th><th>확정 가능</th><th style="text-align:right">점수</th></tr></thead>
+      <tbody>
+        <tr><td>서면 100점</td><td>공급기업 역량 15 <small style="color:var(--ink-faint)">(보강 3+, 2026)</small> + 도입기업 역량</td><td class="p" id="s1">15+–</td></tr>
+        <tr><td>기술성 100점</td><td>공급기업 등급 5 + 가점</td><td class="p" id="s2">5</td></tr>
+      </tbody>
+    </table>
+    <div class="fine" id="sfine">서면: 구축 필요성 30 · 지원 적정성 35는 계획서로 결정. 기술성: 가점 포함 60점 이상이면 현장확인 대상.</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">5</span>1월 6일까지 <small>밸류마크 제안 일정 · 오늘 확정</small></h2>
+    <table class="tl"><tbody>
+      <tr><td>12. 14.(월)</td><td>킥오프 — 유형·과제 범위·AI 담당 결정</td><td>대표님</td></tr>
+      <tr><td>~ 12. 18.(금)</td><td>현장 데이터 조사 (직기·로트·검출기)</td><td>보강 · 유일 생산</td></tr>
+      <tr><td>~ 12. 23.(수)</td><td>칸(D3)·목표 수준·성과지표 확정</td><td>밸류마크 · 보강</td></tr>
+      <tr><td>~ 12. 30.(수)</td><td>사업계획서 초안 · 견적</td><td>밸류마크 · 보강</td></tr>
+      <tr><td>~ 1. 4.(월)</td><td>검토 · 재무제표 3개년 · 가점 증빙</td><td>유일 · 밸류마크</td></tr>
+      <tr><td>1. 5.(화)</td><td>사업관리시스템 입력 · 최종 확인</td><td>유일 (신청 주체)</td></tr>
+      <tr class="end"><td>1. 6.(수) 17시</td><td>접수 마감</td><td></td></tr>
+    </tbody></table>
+  </div>
+</div>
+</div>
+
+<footer>
+근거 — 중소벤처기업부 「2027년 스마트공장 구축지원사업 모집공고」(유형·한도 2~4쪽, 공급기업 9쪽, 필수 비용·현물 14~15쪽, 평가 10·20~21쪽, 가점 23~24쪽, 권역 25쪽) · 보강시스템 역량진단 등급은 스마트공장 사업관리시스템 Pool 카드(2026.12.14 조회) · D3 내용은 2026년 공고 별첨 Use-Case 19쪽.<br>
+성주군 4권역 정부지원 비율은 공고 25쪽 예시표(정부 70%·자부담 30%) 기준이며, 같은 쪽 권역표 제목 표기와 엇갈려 주관기관 확인 전. 유형 판정과 일정은 밸류마크 의견이며 공급기업·주관기관 협의 전. 합격 가능성을 계산하는 도구가 아님. 본 자료는 초안.
+</footer>
+</div>
+
+<script>
+const S={};
+const $=id=>document.getElementById(id);
+const fmt=x=>x.toFixed(1);
+// D-day
+(function(){const end=new Date(2027,0,6),now=new Date();const d=Math.ceil((end-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/86400000);$('dday').textContent=d>0?'D-'+d:(d===0?'D-DAY':'마감');})();
+
+document.querySelectorAll('.q').forEach(q=>{
+  q.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+    q.querySelectorAll('button').forEach(x=>x.classList.remove('on','bad'));
+    b.classList.add('on'); if(b.dataset.bad) b.classList.add('bad');
+    S[q.dataset.k]=b.dataset.v; render(true);
+  }));
+});
+function band(v,cuts){ // cuts: [5점 하한,4,3,2]
+  if(v>=cuts[0])return 5;if(v>=cuts[1])return 4;if(v>=cuts[2])return 3;if(v>=cuts[3])return 2;return 1;}
+function debt(v){if(v<60)return 5;if(v<100)return 4;if(v<140)return 3;if(v<180)return 2;return 1;}
+function fee(t){if(t<=50)return 0.455;if(t<=200)return 0.637;if(t<=400)return 0.910;return 1.182;}
+
+let lastType=null;
+function render(fromQ){
+  // ---- 유형
+  const ds=['d1','d2','d3','lv'].map(k=>S[k]);
+  const all=ds.every(v=>v), v=$('verdict'), w=$('why');
+  let type=null;
+  if(!all){v.className='verdict wait';v.textContent='왼쪽 1번 네 가지를 눌러 주세요';w.textContent=ds.filter(x=>x).length+' / 4 선택됨';}
+  else{
+    const miss=[];if(S.d1==='n')miss.push('검출기 판정 저장');if(S.d2==='n')miss.push('직기 조건 자동 기록');if(S.d3==='n')miss.push('원사 로트 연결');if(S.lv==='n')miss.push('중간1 목표');
+    v.className='verdict';
+    if(miss.length===0){type='ai';v.innerHTML='<span class="k">AI공장 구축</span> — 최대 2억 · 9개월';w.textContent='D3에 필요한 데이터 세 가지가 있고 중간1 목표가 가능. 칸은 D3 「불량 분석 자동화」.';}
+    else{type='data';v.innerHTML='<span class="k">데이터 수집·검증</span>부터 — 최대 0.5억 · 6개월';w.textContent='빠진 것: '+miss.join(' · ')+'. AI공장 구축은 다음 단계에서 다시 선정평가(자동 연계 아님), 두 단계 합산 최대 2억. 이 유형도 AI공장 구축 계획서를 함께 제출.';}
+  }
+  // ---- 돈
+  const cap=type==='data'?50:200;
+  if(fromQ&&type!==lastType&&type){$('tot').value=type==='data'?71.4:285.7;}
+  lastType=type;
+  const tot=parseFloat($('tot').value), gov=Math.min(tot*0.7,cap), self=tot-gov, kind=Math.min(self*0.2,40);
+  $('totv').textContent=fmt(tot);$('gov').textContent=fmt(gov);$('self').textContent=fmt(self);$('kind').textContent=fmt(kind);
+  const gp=gov/tot*100;$('bg').style.width=gp+'%';$('bs').style.width=(100-gp)+'%';
+  $('bg').textContent='정부 '+Math.round(gp)+'%';$('bs').textContent='자부담 '+Math.round(100-gp)+'%';
+  const must=fee(tot)+1+0.45;
+  $('mfine').innerHTML='정부지원 한도 '+(cap/100)+'억 적용'+(tot*0.7>cap?' — <b style="color:var(--accent)">한도 초과분 '+fmt(tot*0.7-cap)+'백만원은 전액 자부담</b>':'')+' · 반드시 넣을 비용 약 '+must.toFixed(2)+'백만원(회계정산 수수료 '+(fee(tot)*1000).toFixed(0)+'천원·부가세 별도, 교육비 1백만원, 기술임치비 45만원) · 현물은 기업부담금의 20% 이내·최대 4천만원 · 선정 후 DX멘토단 구축지도 비용 50% 자부담 별도';
+  // ---- 재무
+  const f1=$('f1').value,f2=$('f2').value,f3=$('f3').value;
+  const p1=f1===''?null:band(parseFloat(f1),[12,9,6,3]),p2=f2===''?null:band(parseFloat(f2),[10,7.5,5,2.5]),p3=f3===''?null:debt(parseFloat(f3)),p4=$('f4').checked?5:1;
+  $('p1').textContent=p1??'–';$('p2').textContent=p2??'–';$('p3').textContent=p3??'–';$('p4').textContent=p4;
+  const full=p1!==null&&p2!==null&&p3!==null, fs=full?p1+p2+p3+p4:null;
+  $('fsum').textContent=fs??'–';
+  // ---- 가점
+  let raw=0;document.querySelectorAll('#bonus input:checked').forEach(c=>raw+=+c.dataset.p);
+  const bs=Math.min(raw,5);$('bsum').textContent=bs;$('braw').textContent=raw>5?'(체크 합계 '+raw+'점 → 5점까지만 인정)':'';
+  // ---- 점수
+  $('s1').textContent=$('lvcert').checked?'면제':(fs===null?'15+–':15+fs);
+  $('s2').textContent=5+bs;
+  $('sfine').textContent=($('lvcert').checked?'수준확인을 받은 기업은 서면평가 면제. ':'서면: 구축 필요성 30 · 지원 적정성 35는 계획서로 결정. ')+'기술성: 가점 포함 60점 이상이면 현장확인 대상. 확정 가능 '+(5+bs)+'점 외 '+(60-5-bs)+'점 이상을 계획서·발표로 얻어야 함.';
+  // ---- 경고
+  const A=[];
+  if(S.dup==='y')A.push(['warn','<b>중복 지원</b> — 과제 범위에서 검출기 본체(교체·증설)를 빼고, 그 위에 새로 얹는 분석·연계만 담아야 합니다. 이전 지원 과제의 계획서와 겹치는지 보강과 대조.']);
+  if(S.dup==='n')A.push(['good','<b>중복 지원 없음</b> — 그래도 과제는 검출기 본체가 아니라 판정 결과를 쓰는 분석·연계로 잡습니다.']);
+  if(S.eq==='y')A.push(['warn','<b>지분 30%</b> — 공고 문장대로면 보강시스템은 공급기업으로 참여할 수 없습니다. 신청 전 주관기관 확인.']);
+  if(S.one==='y')A.push(['warn','<b>사업 하나만</b> — 2027년은 스마트공장 사업 하나만 신청할 수 있습니다. 어느 쪽을 낼지 오늘 결정.']);
+  if(S.ai==='un')A.push(['warn','<b>AI 담당 미정</b> — 기술성평가는 신청한 칸(D3)과 계획서의 AI 기능이 같은지 봅니다. 분석 모델을 만들 주체가 없으면 「MES 구축」 계획서가 됩니다. 오늘 정해야 할 1순위.']);
+  if(S.ai==='pt')A.push(['warn','<b>협력사</b> — 협력사가 공급기업 Pool에 등록돼 있는지, 공급기업 여럿이 함께 참여하는 방식이 되는지 주관기관에 확인. 검출기 특허 공유자(케이앤엘)라면 결과물 귀속을 계약서로.']);
+  if(S.ai==='bk')A.push(['good','<b>보강 직접</b> — 계획서에 보강의 AI 수행 실적과 투입 인력(개발PM)을 구체적으로. Pool 카드에는 등록 솔루션·Use case가 0건입니다.']);
+  if(type==='data')A.push(['warn','<b>유형</b> — 데이터 수집·검증으로 가면 올해 지원은 최대 0.5억이고, AI공장 구축은 다시 선정평가를 거칩니다.']);
+  if($('lvcert').checked)A.push(['good','<b>수준확인</b> — 서면평가 면제 + 가점 1점. 확인서는 발급 2년 이내여야 합니다.']);
+  $('alerts').innerHTML=A.length?A.map(a=>'<div class="'+a[0]+'">'+a[1]+'</div>').join(''):'<div class="none">아직 선택된 항목이 없습니다.</div>';
+}
+['tot','f1','f2','f3','f4'].forEach(id=>$(id).addEventListener('input',()=>render(false)));
+document.querySelectorAll('#bonus input').forEach(c=>c.addEventListener('change',()=>render(false)));
+$('reset').addEventListener('click',()=>{for(const k in S)delete S[k];document.querySelectorAll('.seg button').forEach(b=>b.classList.remove('on','bad'));document.querySelectorAll('input[type=checkbox]').forEach(c=>c.checked=false);['f1','f2','f3'].forEach(i=>$(i).value='');$('tot').value=285.7;lastType=null;render(false);});
+render(false);
+</script>
+</body>
+</html>
