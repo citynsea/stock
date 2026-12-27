@@ -5290,6 +5290,7 @@ window.addEventListener('load', () => { BOOTED = true; setTimeout(blkLoad, 200);
 /* 시험용 손잡이 (앱 동작에는 쓰지 않음) */
 window.APP = {RV, rvOpen, get P3(){ return P3; }, get N5(){ return N5; }, get LV(){ return LV; }, get game3(){ return game; }, get plan3(){ return plan; }, keepOldWip, ORD, isRV, reportData, reportHtml, keepWip, capPts, wipOf, get AC(){ return ac; }, get AC_N(){ return AC_N; }, renewBoard, speech:() => ({unlocked:speechUnlocked, tries:unlockTries}), get S(){ return S; }, ROOT, MV, get RO(){ return RO; }, UNITS, UNIT1, get U(){ return U; }, get WORDS(){ return WORDS; }, get COMPS(){ return COMPS; }, enterUnit, useUnit, PR, PR_WAKE, PRAISE_FILE, praisePlay, heard, AUDIO_HAVE, blankAt, get BK_OPTS(){ return BK_OPTS; }, blkDrop, OLD_KEY, FV, STORE, RECDB, SFX_LOG, AUD, ST, RC, GS, GT, BK, XP, CUR, WALK, PATHS, go, goStep, move, voice:() => VP && {tag:VP.tag, from:VP.from, at:VP.at}, onset, cellsOf, openBlk, blkLoad, view:() => VIEW, isPlaying, recAll:() => recTx('readonly', st => st.getAll()), parOpen, parClose};
 </script>
+<script src="rep.js"></script>
 <script>
 /* ── 학원용 시연 사본에만 붙인 것: 달력에서 유닛 바로 열기 · 달력으로 돌아가기 · 리포트 보내기 · 리포트 꺼내기 ── */
 (() => {
@@ -5300,8 +5301,15 @@ window.APP = {RV, rvOpen, get P3(){ return P3; }, get N5(){ return N5; }, get LV
   document.addEventListener('click', e => { if(e.target.closest('#toUnits,#sUnits')){ e.stopImmediatePropagation(); e.preventDefault(); location.href = HOME; } if(e.target.closest('#pBack') && !n){ e.stopImmediatePropagation(); location.href = HOME; } }, true);
   if(!n) by('#pBack').textContent = '◀ 달력으로';
   const mk = (id, t) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'pbtn'; b.id = id; b.textContent = t; return b; };
-  const plan = mk('dPlan', '학습일정'), send = mk('dSend', '톡 · 문자로 보내기'), send2 = mk('dSend2', '톡 · 문자로 보내기'), note = document.createElement('small'); note.id = 'dNote'; note.textContent = '시연: 미리 준비한 예시 리포트가 전달됩니다';
+  const plan = mk('dPlan', '학습일정'), send = mk('dSend', '톡 · 문자로 보내기'), send2 = mk('dSend2', '톡 · 문자로 보내기'), note = document.createElement('small'); note.id = 'dNote'; note.textContent = '시연: 미리 준비한 리포트가 전달됩니다';
   by('.ptop').append(plan, send, note); by('.rbar').append(send2); plan.onclick = () => location.href = HOME + '#plan';
+  if(q.has('parent') && !q.has('out') && window.DEMO){                      // 선생님 「리포트」 = 보내는 리포트와 같은 내용(이 기기의 기록은 읽지도 바꾸지도 않음)
+    const D = DEMO.D, F = '이 리포트는 이 기기의 앱 기록으로 만들었어요', A = new Audio(); let cur = null;
+    window.parPaint = () => { by('#pTitle').textContent = TITLE; by('#parBody').innerHTML = reportHtml(D, 'scr').replace(F, D.foot); }; window.repPaint = () => { by('#repPage').innerHTML = reportHtml(D, 'rep').replace(F, D.foot); };
+    parPaint(); by('#pKid').closest('.pmeta').hidden = by('#pNote').closest('.pnote').hidden = by('#pReset').closest('.psec').hidden = true; st.textContent += '.pmeta[hidden],.pnote[hidden],.psec[hidden]{display:none!important}';
+    const off = () => { if(cur && cur.isConnected){ cur.classList.remove('on'); cur.querySelector('i').textContent = '▶'; } cur = null; }; A.onended = A.onerror = off;
+    document.addEventListener('click', e => { const b = e.target.closest('.pplay'); if(!b){ if(e.target.closest('button')){ A.pause(); off(); } return; } e.stopImmediatePropagation(); const same = b === cur; A.pause(); off(); if(same) return; cur = b; b.querySelector('i').textContent = '■'; A.src = DEMO.rec[b.dataset.id]; A.play().catch(off); window.DA = A; }, true);
+  }
   const text = 'Block Phonics 1 학습 리포트예요. 이야기 읽는 목소리와 따라 쓴 글씨를 보실 수 있어요.', tell = t => { const e = by('#toast'); e.textContent = t; e.hidden = false; setTimeout(() => e.hidden = true, 3000); };
   send.onclick = send2.onclick = async () => { if(navigator.share){ try{ await navigator.share({title:'학습 리포트', text, url}); return; }catch(e){ if(e.name === 'AbortError') return; } } try{ await navigator.clipboard.writeText(text + '\n' + url); tell('주소를 복사했어요. 톡이나 문자에 붙여 넣으세요'); }catch(e){ prompt('주소를 복사하세요', url); } };
   if(q.has('out')){ const d = document.createElement('div'); d.id = 'dBox'; const b = mk('dOut', '리포트 꺼내기 (파일로 저장)'); d.append(b); by('#parBody').before(d); b.onclick = async () => {
