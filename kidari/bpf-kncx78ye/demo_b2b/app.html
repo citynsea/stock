@@ -5303,7 +5303,7 @@ window.APP = {RV, rvOpen, get P3(){ return P3; }, get N5(){ return N5; }, get LV
   const mk = (id, t) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'pbtn'; b.id = id; b.textContent = t; return b; };
   const plan = mk('dPlan', '학습일정'), send = mk('dSend', '톡 · 문자로 보내기'), send2 = mk('dSend2', '톡 · 문자로 보내기'), note = document.createElement('small'); note.id = 'dNote'; note.textContent = '시연: 미리 준비한 리포트가 전달됩니다';
   by('.ptop').append(plan, send, note); by('.rbar').append(send2); plan.onclick = () => location.href = HOME + '#plan';
-  if(q.has('parent') && !q.has('out') && window.DEMO){                      // 선생님 「리포트」 = 보내는 리포트와 같은 내용(이 기기의 기록은 읽지도 바꾸지도 않음)
+  if(!q.has('out') && window.DEMO){                      // 어디서 열든 리포트 = 기준 기록(산출 1_13) 하나(이 기기의 기록은 읽지도 바꾸지도 않음)
     const D = DEMO.D, F = '이 리포트는 이 기기의 앱 기록으로 만들었어요', A = new Audio(); let cur = null;
     window.parPaint = () => { by('#pTitle').textContent = TITLE; by('#parBody').innerHTML = reportHtml(D, 'scr').replace(F, D.foot); }; window.repPaint = () => { by('#repPage').innerHTML = reportHtml(D, 'rep').replace(F, D.foot); };
     parPaint(); by('#pKid').closest('.pmeta').hidden = by('#pNote').closest('.pnote').hidden = by('#pReset').closest('.psec').hidden = true; st.textContent += '.pmeta[hidden],.pnote[hidden],.psec[hidden]{display:none!important}';
